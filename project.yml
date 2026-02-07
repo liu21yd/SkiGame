@@ -1,0 +1,52 @@
+{
+  "name" : "SkiGame",
+  "bundleIdentifier" : "com.example.SkiGame",
+  "version" : "1.0",
+  "build" : "1",
+  "settings" : {
+    "base" : {
+      "SWIFT_VERSION" : "5.9",
+      "TARGETED_DEVICE_FAMILY" : "1,2",
+      "INFOPLIST_FILE" : "Resources/Info.plist"
+    }
+  },
+  "targets" : {
+    "SkiGame" : {
+      "type" : "application",
+      "platform" : "iOS",
+      "sources" : [
+        "Sources"
+      ],
+      "resources" : [
+        "Resources"
+      ],
+      "settings" : {
+        "base" : {
+          "PRODUCT_BUNDLE_IDENTIFIER" : "com.example.SkiGame",
+          "INFOPLIST_FILE" : "Resources/Info.plist",
+          "GENERATE_INFOPLIST_FILE" : false,
+          "CODE_SIGN_STYLE" : "Automatic",
+          "DEVELOPMENT_TEAM" : ""
+        }
+      }
+    },
+    "SkiGameUITests" : {
+      "type" : "bundle.unit-test",
+      "platform" : "iOS",
+      "sources" : [
+        "SkiGameUITests"
+      ],
+      "settings" : {
+        "base" : {
+          "PRODUCT_BUNDLE_IDENTIFIER" : "com.example.SkiGameUITests",
+          "GENERATE_INFOPLIST_FILE" : true,
+          "TEST_HOST" : "$(BUILT_PRODUCTS_DIR)/SkiGame.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SkiGame",
+          "BUNDLE_LOADER" : "$(TEST_HOST)"
+        }
+      },
+      "dependencies": [
+        {"target": "SkiGame"}
+      ]
+    }
+  }
+}
